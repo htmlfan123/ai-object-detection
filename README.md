@@ -39,27 +39,19 @@ Because the app requires webcam access, open it on a local web server or HTTPS-e
 
 ### Option 2: Deploy as a static website
 
-The project can be hosted on GitHub Pages or any static web hosting service. It has no build step.
+just upload the index.html to any static hoster
 
 ## Camera Requirements
 
-- A device with a webcam
+- a device with a webcam(that isn't horrible quality)
 - Camera permission enabled in the browser
-- HTTPS or `localhost` for secure camera access
-- An internet connection for loading TensorFlow.js and the COCO-SSD model
-
-## Browser Support
-
-Use a modern browser with support for:
-
-- `navigator.mediaDevices.getUserMedia`
-- Canvas API
-- WebGL
+- HTTPS camera access
+- some internet for loading TensorFlow.js and the COCO-SSD model
 
 ## How It Works
 
-1. TensorFlow.js and the COCO-SSD model are loaded from a CDN.
-2. The browser requests webcam access.
+1. TensorFlow.js and the COCO-SSD model are loaded from a CDN(needs internet)
+2. The browser requests webcam access over https
 3. The video stream is processed frame by frame.
 4. Detected objects are drawn on a canvas with labels and confidence scores.
 

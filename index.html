@@ -1,6 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <title>object detection</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>object detector</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
@@ -52,7 +55,7 @@
 <body>
 
   <h1>AI Object Detector</h1>
-  <div id="status">Please wait the model is loading/div>
+  <div id="status">loading the ai model.</div>
 
   <div class="video-container">
     <video id="webcam" autoplay playsinline muted></video>
@@ -67,7 +70,7 @@
 
     let model = null;
 
-    
+    // 1. Initialize Webcam
     async function setupWebcam() {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
@@ -85,58 +88,59 @@
       }
     }
 
-  
+    // 2. Continuously Detect Objects in Video Frame
     async function detectFrame() {
-      
+      // Get predictions from the model
       const predictions = await model.detect(video);
 
-      
+      // Clear previous drawing frame
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      
+      // Draw bounding box & label for each detected item
       predictions.forEach(prediction => {
         const [x, y, width, height] = prediction.bbox;
         const label = prediction.class;
         const confidence = Math.round(prediction.score * 100);
 
-       
+        // Draw Bounding Box
         ctx.strokeStyle = '#00FF66';
         ctx.lineWidth = 3;
         ctx.strokeRect(x, y, width, height);
-        
+
+        // Draw Label Background Banner
         ctx.fillStyle = '#00FF66';
         ctx.font = '16px sans-serif';
         const text = `${label} (${confidence}%)`;
         const textWidth = ctx.measureText(text).width;
         
-        
+        // Position banner nicely above or inside the box
         const bannerY = y > 25 ? y - 25 : y;
         ctx.fillRect(x, bannerY, textWidth + 10, 25);
 
-        // label text
+        // Draw Label Text
         ctx.fillStyle = '#000000';
         ctx.fillText(text, x + 5, bannerY + 18);
       });
 
-    
+      // Keep detecting on the next animation frame
       requestAnimationFrame(detectFrame);
     }
 
-    
+    // 3. Start Application
     async function main() {
-      // load the model
+      // Load COCO-SSD Model
       model = await cocoSsd.load();
       statusText.innerText = "Connecting camera...";
 
-    
+      // Setup Camera
       await setupWebcam();
       statusText.innerText = "Point objects at the camera!";
 
-      // begin the loop
+      // Begin Detection Loop
       detectFrame();
     }
 
-    // run app on load
+    // Run app on load
     main();
   </script>
 </body>
